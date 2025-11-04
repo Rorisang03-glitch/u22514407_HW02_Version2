@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewData["Title"] = "Donations";
+}
+
+<h1 class="text-center mb-4">Make a Donation</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <!-- Donation Form -->
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <select class="form-select" name="userName">
+                    <option>Select your name</option>
+                    <option>John Smith</option>
+                    <option>Sarah Johnson</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <select class="form-select" name="phoneNumber">
+                    <option>Select phone number</option>
+                    <option>+27 12 345 6789</option>
+                    <option>+27 82 123 4567</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Donation Amount (R)</label>
+                <input type="number" class="form-control" name="amount" placeholder="Enter amount">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Make Donation</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <!-- Progress Bar -->
+        <h3>Fundraising Progress</h3>
+        <p>Goal: R10,000</p>
+        <div class="progress mb-2" style="height: 30px;">
+            <div class="progress-bar bg-success" style="width: 45%">45%</div>
+        </div>
+        <p><strong>R4,500 raised of R10,000 goal</strong></p>
+        <p class="text-muted">Help us reach our goal to support more pets in need!</p>
+    </div>
+</div>
+

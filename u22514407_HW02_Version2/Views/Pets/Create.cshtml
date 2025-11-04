@@ -1,0 +1,91 @@
+﻿
+@{
+    ViewData["Title"] = "Post a Pet";
+}
+
+<h1 class="text-center mb-4">Post a Pet for Adoption</h1>
+
+<form method="post">
+    <div class="row">
+        <!-- Your Details -->
+        <div class="col-md-6">
+            <h3>Your Details</h3>
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <select class="form-select" name="userName">
+                    <option>Select your name</option>
+                    <option>John Smith</option>
+                    <option>Sarah Johnson</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <select class="form-select" name="phoneNumber">
+                    <option>Select phone number</option>
+                    <option>+27 12 345 6789</option>
+                    <option>+27 82 123 4567</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Pet Details -->
+        <div class="col-md-6">
+            <h3>Pet Details</h3>
+            <div class="mb-3">
+                <label class="form-label">Pet Name</label>
+                <input type="text" class="form-control" name="petName" placeholder="Enter pet name">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Type</label>
+                <select class="form-select" name="petType">
+                    <option>Select type</option>
+                    <option>Dog</option>
+                    <option>Cat</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Breed</label>
+                <select class="form-select" name="petBreed">
+                    <option>Select breed</option>
+                    <option>Spaniel</option>
+                    <option>Siamese</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <select class="form-select" name="location">
+                    <option>Select location</option>
+                    <option>Gauteng</option>
+                    <option>Western Cape</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="form-label">Age (years)</label>
+                    <input type="number" class="form-control" name="age">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Weight (kg)</label>
+                    <input type="number" class="form-control" name="weight">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+                <select class="form-select" name="gender">
+                    <option>Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Pet Story</label>
+                <textarea class="form-control" name="petStory" rows="3" placeholder="Tell us about this pet..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg">Post Pet</button>
+    </div>
+</form>
+

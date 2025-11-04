@@ -1,0 +1,198 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a Pet - RescuePet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">RescuePet</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/Pets">Pets</a>
+                <a class="nav-link" href="/Post">Post a Pet</a>
+                <a class="nav-link" href="/Donate">Donations</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <h1>Post a Pet for Adoption</h1>
+
+        <div class="row">
+            <!-- Success/Error Messages -->
+            @if (ViewBag.SuccessMessage != null)
+            {
+                <div class="alert alert-success">
+                    @ViewBag.SuccessMessage
+                </div>
+            }
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            <!-- Form -->
+            <form method="post" action="/Post">
+                <div class="row">
+                    <!-- Your Details Column -->
+                    <div class="col-md-6">
+                        <h3>Your Details</h3>
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <select class="form-control" name="PostedByUserId" required>
+                                <option value="">Select your name</option>
+                                @if (ViewBag.Users != null)
+                                {
+                                    foreach (var user in ViewBag.Users)
+                                    {
+                                        <option value="@user.UserId">@user.FullName</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <select class="form-control" name="PhoneNumber" required>
+                                <option value="">Select phone number</option>
+                                @if (ViewBag.Users != null)
+                                {
+                                    foreach (var user in ViewBag.Users)
+                                    {
+                                        <option value="@user.PhoneNumber">@user.PhoneNumber</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Pet Details Column -->
+                    <div class="col-md-6">
+                        <h3>Pet Details</h3>
+
+                        <div class="mb-3">
+                            <label class="form-label">Pet Name</label>
+                            <input type="text" class="form-control" name="PetName" placeholder="Enter pet name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select class="form-control" name="Type" required>
+                                <option value="">Select type</option>
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                                <option value="Rabbit">Rabbit</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Breed</label>
+                            <select class="form-control" name="Breed" required>
+                                <option value="">Select breed</option>
+                                <option value="Spaniel">Spaniel</option>
+                                <option value="Labrador">Labrador</option>
+                                <option value="Siamese">Siamese</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <select class="form-control" name="Location" required>
+                                <option value="">Select location</option>
+                                <option value="Gauteng">Gauteng</option>
+                                <option value="Western Cape">Western Cape</option>
+                                <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Age (years)</label>
+                                <input type="number" class="form-control" name="Age" placeholder="Age" min="0" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Weight (kg)</label>
+                                <input type="number" class="form-control" name="Weight" placeholder="Weight" min="0" step="0.1" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Gender</label>
+                            <select class="form-control" name="Gender" required>
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Pet Story</label>
+                            <textarea class="form-control" name="PetStory" rows="3" placeholder="Tell us about your pet..." required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Pet Image</label>
+                            <input type="file" class="form-control" name="PetImage" accept="image/*">
+                            <small class="form-text text-muted">Upload a photo of your pet (JPEG, PNG, etc.)</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg">Post Pet for Adoption</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Cascading dropdown - Breed based on Type
+            $('select[name="Type"]').change(function () {
+                var selectedType = $(this).val();
+                var breedDropdown = $('select[name="Breed"]');
+
+                // Clear existing options except the first one
+                breedDropdown.find('option:not(:first)').remove();
+
+                // Add breeds based on selected type
+                if (selectedType === 'Dog') {
+                    breedDropdown.append('<option value="Spaniel">Spaniel</option>');
+                    breedDropdown.append('<option value="Labrador">Labrador</option>');
+                    breedDropdown.append('<option value="German Shepherd">German Shepherd</option>');
+                    breedDropdown.append('<option value="Poodle">Poodle</option>');
+                } else if (selectedType === 'Cat') {
+                    breedDropdown.append('<option value="Siamese">Siamese</option>');
+                    breedDropdown.append('<option value="Persian">Persian</option>');
+                    breedDropdown.append('<option value="Bengal">Bengal</option>');
+                } else if (selectedType === 'Rabbit') {
+                    breedDropdown.append('<option value="Dutch">Dutch</option>');
+                    breedDropdown.append('<option value="Lionhead">Lionhead</option>');
+                } else if (selectedType === 'Bird') {
+                    breedDropdown.append('<option value="Parrot">Parrot</option>');
+                    breedDropdown.append('<option value="Canary">Canary</option>');
+                }
+            });
+
+            // Also update phone number based on user selection
+            $('select[name="PostedByUserId"]').change(function () {
+                var userId = $(this).val();
+                var phoneDropdown = $('select[name="PhoneNumber"]');
+
+                // For now, we'll just reset and let user select
+                // In a real app, you'd auto-select based on user
+                phoneDropdown.val('');
+            });
+        });
+    </script>
+</body>
+</html>
+
